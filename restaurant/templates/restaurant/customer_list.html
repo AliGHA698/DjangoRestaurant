@@ -1,0 +1,60 @@
+{% extends "restaurant/base.html" %}
+
+{% block title %}
+Customers
+{% endblock %}
+
+{% block content %}
+
+<h1>Customers</h1>
+
+<a href="{% url 'customer_create' %}" class="btn btn-success">
+    Add Customer
+</a>
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Family</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for customer in customers %}
+
+    <tr>
+        <td>{{ customer.id }}</td>
+        <td>{{ customer.customer_name }}</td>
+        <td>{{ customer.customer_family }}</td>
+
+        <td>
+            <div class="actions">
+
+                <a href="{% url 'customer_update' customer.id %}"
+                   class="btn">
+                    Edit
+                </a>
+
+                <a href="{% url 'customer_delete' customer.id %}"
+                   class="btn btn-danger">
+                    Delete
+                </a>
+
+            </div>
+        </td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="4">
+            No customers found.
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

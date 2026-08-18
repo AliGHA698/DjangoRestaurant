@@ -1,0 +1,37 @@
+{% extends "restaurant/base.html" %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<h1>Restaurant Management System</h1>
+
+<p>Welcome to the restaurant management system.</p>
+
+<div class="actions">
+
+    <a href="{% url 'chef_list' %}" class="btn">
+        Chefs
+    </a>
+
+    <a href="{% url 'food_list' %}" class="btn">
+        Foods
+    </a>
+
+    <a href="{% url 'customer_list' %}" class="btn">
+        Customers
+    </a>
+
+    <a href="{% url 'order_list' %}" class="btn">
+        Orders
+    </a>
+
+    <a href="{% url 'order_complete_list' %}" class="btn">
+        Completed Orders
+    </a>
+
+</div>
+
+{% endblock %}

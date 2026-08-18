@@ -1,0 +1,30 @@
+{% extends "restaurant/base.html" %}
+
+{% block title %}
+Delete Chef
+{% endblock %}
+
+{% block content %}
+
+<h1>Delete Chef</h1>
+
+<p>
+    Are you sure you want to delete
+    <strong>{{ chef.chef_name }} {{ chef.chef_family }}</strong>?
+</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <button type="submit" class="btn btn-danger">
+        Yes, Delete
+    </button>
+
+    <a href="{% url 'chef_list' %}" class="btn">
+        Cancel
+    </a>
+
+</form>
+
+{% endblock %}

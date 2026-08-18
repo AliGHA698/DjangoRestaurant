@@ -1,0 +1,79 @@
+{% extends "restaurant/base.html" %}
+
+{% block title %}
+Completed Orders
+{% endblock %}
+
+{% block content %}
+
+<h1>Completed Orders</h1>
+
+<a href="{% url 'order_complete_create' %}" class="btn btn-success">
+    Complete Order
+</a>
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Chef</th>
+        <th>Customer</th>
+        <th>Food</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for completion in completions %}
+
+    <tr>
+
+        <td>
+            {{ completion.id }}
+        </td>
+
+        <td>
+            {{ completion.chef.chef_name }}
+            {{ completion.chef.chef_family }}
+        </td>
+
+        <td>
+            {{ completion.order.customer.customer_name }}
+            {{ completion.order.customer.customer_family }}
+        </td>
+
+        <td>
+            {{ completion.order.food.food_name }}
+        </td>
+
+        <td>
+
+            <div class="actions">
+
+                <a href="{% url 'order_complete_update' completion.id %}"
+                   class="btn">
+                    Edit
+                </a>
+
+                <a href="{% url 'order_complete_delete' completion.id %}"
+                   class="btn btn-danger">
+                    Delete
+                </a>
+
+            </div>
+
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="5">
+            No completed orders found.
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

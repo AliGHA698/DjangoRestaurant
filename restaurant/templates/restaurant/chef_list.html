@@ -1,0 +1,59 @@
+{% extends "restaurant/base.html" %}
+
+{% block title %}
+Chefs
+{% endblock %}
+
+{% block content %}
+
+<h1>Chefs</h1>
+
+<a href="{% url 'chef_create' %}" class="btn btn-success">
+    Add Chef
+</a>
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Family</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for chef in chefs %}
+
+    <tr>
+        <td>{{ chef.id }}</td>
+        <td>{{ chef.chef_name }}</td>
+        <td>{{ chef.chef_family }}</td>
+
+        <td>
+            <div class="actions">
+
+                <a href="{% url 'chef_update' chef.id %}" class="btn">
+                    Edit
+                </a>
+
+                <a href="{% url 'chef_delete' chef.id %}"
+                   class="btn btn-danger">
+                    Delete
+                </a>
+
+            </div>
+        </td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="4">
+            No chefs found.
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

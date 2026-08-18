@@ -1,0 +1,46 @@
+{% extends "restaurant/base.html" %}
+
+{% block title %}
+Delete Completed Order
+{% endblock %}
+
+{% block content %}
+
+<h1>Delete Completed Order</h1>
+
+<p>
+    Are you sure you want to delete this completed order?
+</p>
+
+<p>
+    <strong>Chef:</strong>
+    {{ completion.chef.chef_name }}
+    {{ completion.chef.chef_family }}
+</p>
+
+<p>
+    <strong>Customer:</strong>
+    {{ completion.order.customer.customer_name }}
+    {{ completion.order.customer.customer_family }}
+</p>
+
+<p>
+    <strong>Food:</strong>
+    {{ completion.order.food.food_name }}
+</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <button type="submit" class="btn btn-danger">
+        Yes, Delete
+    </button>
+
+    <a href="{% url 'order_complete_list' %}" class="btn">
+        Cancel
+    </a>
+
+</form>
+
+{% endblock %}

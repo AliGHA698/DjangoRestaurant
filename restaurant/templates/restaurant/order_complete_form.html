@@ -1,0 +1,27 @@
+{% extends "restaurant/base.html" %}
+
+{% block title %}
+Complete Order
+{% endblock %}
+
+{% block content %}
+
+<h1>Complete Order</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-success">
+        Save
+    </button>
+
+    <a href="{% url 'order_complete_list' %}" class="btn">
+        Cancel
+    </a>
+
+</form>
+
+{% endblock %}

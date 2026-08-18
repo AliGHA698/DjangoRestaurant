@@ -1,0 +1,57 @@
+{% extends "restaurant/base.html" %}
+
+{% block title %}
+Foods
+{% endblock %}
+
+{% block content %}
+
+<h1>Foods</h1>
+
+<a href="{% url 'food_create' %}" class="btn btn-success">
+    Add Food
+</a>
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Food Name</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for food in foods %}
+
+    <tr>
+        <td>{{ food.id }}</td>
+        <td>{{ food.food_name }}</td>
+
+        <td>
+            <div class="actions">
+
+                <a href="{% url 'food_update' food.id %}" class="btn">
+                    Edit
+                </a>
+
+                <a href="{% url 'food_delete' food.id %}"
+                   class="btn btn-danger">
+                    Delete
+                </a>
+
+            </div>
+        </td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="3">
+            No foods found.
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

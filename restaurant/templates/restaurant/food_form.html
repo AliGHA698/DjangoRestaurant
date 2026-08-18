@@ -1,0 +1,27 @@
+{% extends "restaurant/base.html" %}
+
+{% block title %}
+Food Form
+{% endblock %}
+
+{% block content %}
+
+<h1>Food</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-success">
+        Save
+    </button>
+
+    <a href="{% url 'food_list' %}" class="btn">
+        Cancel
+    </a>
+
+</form>
+
+{% endblock %}
