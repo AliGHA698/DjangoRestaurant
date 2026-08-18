@@ -26,7 +26,7 @@ SECRET_KEY = os.environ.get("m$=_&_x17!zg(ck+3gy@aui6#yf(y#=n+00$59)s0pi7)ivn=( 
 
 DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['alighazi.pythonanywhere.com',]
 
 
 # Application definition
